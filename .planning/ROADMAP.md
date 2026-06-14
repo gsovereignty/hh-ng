@@ -29,7 +29,13 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. User sees a list of discovered topic channels sorted by most recent activity
   4. User can tap a topic channel and read its notes in chronological chat-stream order, with author avatar, display name, relative timestamp, inline images, tappable links, and navigable NIP-10 reply threads
   5. GGUF model file is downloaded at first launch with a visible progress indicator — it is never bundled in the app binary
-**Plans**: TBD
+**Plans**: 5 plans
+Plans:
+- [ ] 01-01-PLAN.md — Project scaffold, native config, Drizzle schema + migrations, stores, skeleton layout (Walking Skeleton foundation)
+- [ ] 01-02-PLAN.md — On-device LLM pipeline: GGUF download, llama.rn init, classification prompt, bounded queue + persist
+- [ ] 01-03-PLAN.md — Channel list + channel feed screens against SQLite (CHAN-01, CHAN-02)
+- [ ] 01-04-PLAN.md — NDK relay ingestion integration: connect, subscribe, dedup, reconnect, wire to queue
+- [ ] 01-05-PLAN.md — Rich note feed: NoteCard + profiles, links/images, NIP-10 threading, cross-topic quotes
 **UI hint**: yes
 
 ### Phase 2: Identity & Onboarding
@@ -66,6 +72,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Core Pipeline | 0/TBD | Not started | - |
+| 1. Core Pipeline | 0/5 | Not started | - |
 | 2. Identity & Onboarding | 0/TBD | Not started | - |
 | 3. Publishing & Social | 0/TBD | Not started | - |
