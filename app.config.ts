@@ -6,7 +6,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   slug: 'nostr-topic-client',
   version: '1.0.0',
   orientation: 'portrait',
-  icon: './assets/icon.png',
   userInterfaceStyle: 'automatic',
   newArchEnabled: true,
   ios: {
@@ -14,14 +13,9 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     bundleIdentifier: 'com.nostr.topicclient',
   },
   android: {
-    adaptiveIcon: {
-      foregroundImage: './assets/adaptive-icon.png',
-      backgroundColor: '#ffffff',
-    },
     package: 'com.nostr.topicclient',
   },
   web: {
-    favicon: './assets/favicon.png',
     bundler: 'metro',
   },
   plugins: [
@@ -32,7 +26,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
         enableEntitlements: true,        // iOS Metal entitlements (Pitfall 2: prevents OOM on 400MB model)
         entitlementsProfile: 'production',
         forceCxx20: true,
-        enableOpenCL: true,              // Android OpenCL acceleration (gracefully falls back to CPU)
+        enableOpenCLAndHexagon: true,    // Android OpenCL/Hexagon acceleration (gracefully falls back to CPU)
       },
     ],
     [
