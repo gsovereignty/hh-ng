@@ -3,9 +3,9 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Phase 1 context gathered — ready to plan Phase 1
-last_updated: "2026-06-14T09:02:58.744Z"
-last_activity: 2026-06-14 -- Phase 01 planning complete
+stopped_at: "01-01 Tasks 1-3 complete, checkpoint:human-verify (device build) pending"
+last_updated: "2026-06-14T09:40:00.000Z"
+last_activity: 2026-06-14 -- Phase 01 Plan 01 implementation complete (3/4 tasks); blocked on device checkpoint
 progress:
   total_phases: 3
   completed_phases: 0
@@ -21,14 +21,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-06-14)
 
 **Core value:** An on-device LLM organizes the global Nostr stream into topic channels that feel like group chats — without any formal group infrastructure.
-**Current focus:** Phase 1 — Core Pipeline
+**Current focus:** Phase 01 — core-pipeline
 
 ## Current Position
 
-Phase: 1 of 3 (Core Pipeline)
-Plan: 0 of TBD in current phase
-Status: Ready to execute
-Last activity: 2026-06-14 -- Phase 01 planning complete
+Phase: 01 (core-pipeline) — EXECUTING
+Plan: 1 of 5 (in progress — device checkpoint pending)
+Status: Executing Phase 01, Plan 01
+Last activity: 2026-06-14 -- Tasks 1-3 committed; awaiting device verification
 
 Progress: [░░░░░░░░░░] 0%
 
@@ -82,5 +82,11 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-06-14
-Stopped at: Phase 1 context gathered — ready to plan Phase 1
-Resume file: .planning/phases/01-core-pipeline/01-CONTEXT.md
+Stopped at: "01-01 checkpoint:human-verify — physical device build required"
+Resume file: .planning/phases/01-core-pipeline/01-01-PLAN.md (Task 4 checkpoint)
+
+### Commits (Phase 01, Plan 01)
+
+- 1336796: chore(01-01): initialise Expo SDK 56 project with native build config
+- 04e36d6: feat(01-01): define Drizzle schema, db client, Zustand stores, generate migrations [BLOCKING]
+- 69fe791: feat(01-01): root layout runs migrations + skeleton channel list screen
