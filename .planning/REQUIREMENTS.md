@@ -30,13 +30,13 @@
 - [ ] **TOPIC-01**: On-device LLM (llama.rn + Qwen2.5-0.5B Q4_K_M) classifies each ingested note into a topic asynchronously in the background; notes appear in their topic channel only after classification completes (no unclassified holding state — see D-01)
 - [ ] **TOPIC-02**: LLM autonomously discovers and names new topic categories as they emerge from the note stream
 - [ ] **TOPIC-03**: Topic names are stable across app restarts (canonical topic registry persisted in SQLite)
-- [ ] **TOPIC-04**: GGUF model file is downloaded on first launch with user-visible progress UI — it is never bundled in the app binary
+- [x] **TOPIC-04**: GGUF model file is downloaded on first launch with user-visible progress UI — it is never bundled in the app binary
 - [ ] **TOPIC-05**: Classification queue is bounded (max 500 events) with a drop policy — app never crashes or stalls due to relay burst exceeding LLM throughput
 
 ### Channel UI
 
-- [ ] **CHAN-01**: User sees a list of discovered topic channels sorted by most recent activity
-- [ ] **CHAN-02**: User can tap a topic channel and see its notes in chronological chat-stream order
+- [x] **CHAN-01**: User sees a list of discovered topic channels sorted by most recent activity
+- [x] **CHAN-02**: User can tap a topic channel and see its notes in chronological chat-stream order
 - [ ] **CHAN-03**: Each channel shows an unread count badge for notes received since last visit
 - [ ] **CHAN-04**: Each channel shows recently active authors (avatar strip from rolling 24h posting window)
 - [ ] **CHAN-05**: User can swipe to hide a topic channel; the app publishes a kind 1 event recording the user's disinterest in that topic
@@ -118,10 +118,10 @@
 | TOPIC-01 | Phase 1 | Pending |
 | TOPIC-02 | Phase 1 | Pending |
 | TOPIC-03 | Phase 1 | Pending |
-| TOPIC-04 | Phase 1 | Pending |
+| TOPIC-04 | Phase 1 | Complete (01-03) |
 | TOPIC-05 | Phase 1 | Pending |
-| CHAN-01 | Phase 1 | Pending |
-| CHAN-02 | Phase 1 | Pending |
+| CHAN-01 | Phase 1 | Complete (01-03) |
+| CHAN-02 | Phase 1 | Complete (01-03) |
 | CHAN-03 | Phase 3 | Pending |
 | CHAN-04 | Phase 3 | Pending |
 | CHAN-05 | Phase 3 | Pending |
