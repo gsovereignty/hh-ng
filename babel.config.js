@@ -2,11 +2,13 @@
 module.exports = function (api) {
   api.cache(true);
   return {
-    presets: ['babel-preset-expo'],
+    presets: [
+      ['babel-preset-expo', { jsxImportSource: 'nativewind' }],
+      'nativewind/babel',
+    ],
     plugins: [
       // Required: bundle Drizzle migration .sql files as strings in Metro (Pitfall 3)
       ['inline-import', { extensions: ['.sql'] }],
-      'nativewind/babel',
     ],
   };
 };
