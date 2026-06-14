@@ -39,6 +39,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ],
     'expo-sqlite',
     'expo-secure-store',
+    './plugins/withIosDeviceBuildSettings', // keeps ENABLE_USER_SCRIPT_SANDBOXING=NO + signing team across prebuilds
   ],
   experiments: {
     typedRoutes: true,
