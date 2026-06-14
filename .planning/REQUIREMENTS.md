@@ -27,7 +27,7 @@
 
 ### Topic Classification
 
-- [ ] **TOPIC-01**: On-device LLM (llama.rn + Qwen2.5-0.5B Q4_K_M) classifies each ingested note into a topic asynchronously — notes appear immediately and classification completes in the background
+- [ ] **TOPIC-01**: On-device LLM (llama.rn + Qwen2.5-0.5B Q4_K_M) classifies each ingested note into a topic asynchronously in the background; notes appear in their topic channel only after classification completes (no unclassified holding state — see D-01)
 - [ ] **TOPIC-02**: LLM autonomously discovers and names new topic categories as they emerge from the note stream
 - [ ] **TOPIC-03**: Topic names are stable across app restarts (canonical topic registry persisted in SQLite)
 - [ ] **TOPIC-04**: GGUF model file is downloaded on first launch with user-visible progress UI — it is never bundled in the app binary

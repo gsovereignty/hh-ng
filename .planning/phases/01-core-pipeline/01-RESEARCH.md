@@ -819,32 +819,37 @@ import { initLlama } from 'llama.rn';
 
 ---
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **Qwen2.5-0.5B Q4_K_M GGUF exact HuggingFace filename**
    - What we know: Model is at `Qwen/Qwen2.5-0.5B-Instruct-GGUF` on HuggingFace
    - What's unclear: Exact filename among the multiple GGUF variants in the repo
    - Recommendation: Check `https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF` during Walking Skeleton wave and hardcode the confirmed URL
+   - **RESOLVED:** Handled via blocking human-verify checkpoint in plan 01-02 Task 1 before any hardcoded URL. Developer confirms the filename at build time.
 
 2. **LLM throughput on Snapdragon 765G (mid-range Android)**
    - What we know: Expected 5–10 tok/s on CPU-only inference (Mali GPU = no OpenCL)
    - What's unclear: Whether queue drains fast enough for a useful UX at 5 tok/s (~2 sec/note)
    - Recommendation: Include a benchmark task in the Walking Skeleton wave; flag SmolLM2-360M as fallback
+   - **RESOLVED:** Empirically measured in plan 01-02 final checkpoint. SmolLM2-360M noted as fallback if <5 tok/s sustained.
 
 3. **NDK `useSubscribe` `events` array accumulation behavior**
    - What we know: The hook accumulates events in a Zustand-like store (`createSubscribeStore`)
    - What's unclear: Whether the array grows unboundedly or is pruned; what happens after thousands of events
    - Recommendation: In the subscription's `onEvent` callback, route directly to the classification queue rather than reading from the accumulating `events` array
+   - **RESOLVED:** Routed via `onEvent` callback to the classification queue (not the accumulating `events` array) to avoid unbounded growth — documented in plan 01-04.
 
 4. **Drizzle's `profiles` table vs NDK's internal profile cache**
    - What we know: `NDKCacheAdapterSqlite` stores kind 0 profiles internally; `useProfile(pubkey)` returns them reactively
    - What's unclear: Whether the app needs its own Drizzle `profiles` table or can rely entirely on NDK's cache
    - Recommendation: Use `useProfile` from ndk-hooks for all profile rendering; only add a Drizzle profiles table if cross-topic profile queries are needed (unlikely in Phase 1)
+   - **RESOLVED:** Use `useProfile()` from ndk-hooks for all profile rendering in Phase 1. The Drizzle `profiles` table is retained in the schema for future use but is NOT the read path in Phase 1 — NDK's own cache is sufficient.
 
 5. **expo-file-system v2 new API vs legacy for download**
    - What we know: `File.createDownloadTask()` is the new API; `createDownloadResumable` is deprecated legacy
    - What's unclear: The import path for the new API (`expo-file-system/next` vs `expo-file-system`)
    - Recommendation: Use legacy API (`expo-file-system` `createDownloadResumable`) for Phase 1 since it's documented and confirmed working; migrate to new API when Expo deprecates the legacy path
+   - **RESOLVED:** Resolved as the legacy API (`createDownloadResumable`) for Phase 1. More widely documented and confirmed working per the RESEARCH.md recommendation.
 
 ---
 
