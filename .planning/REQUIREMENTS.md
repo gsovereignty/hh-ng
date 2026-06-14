@@ -102,44 +102,42 @@
 
 ## Traceability
 
-Populated by roadmap creation.
-
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUTH-01 | — | Pending |
-| AUTH-02 | — | Pending |
-| AUTH-03 | — | Pending |
-| AUTH-04 | — | Pending |
-| RELAY-01 | — | Pending |
-| RELAY-02 | — | Pending |
-| RELAY-03 | — | Pending |
-| RELAY-04 | — | Pending |
-| NOTE-01 | — | Pending |
-| NOTE-02 | — | Pending |
-| NOTE-03 | — | Pending |
-| TOPIC-01 | — | Pending |
-| TOPIC-02 | — | Pending |
-| TOPIC-03 | — | Pending |
-| TOPIC-04 | — | Pending |
-| TOPIC-05 | — | Pending |
-| CHAN-01 | — | Pending |
-| CHAN-02 | — | Pending |
-| CHAN-03 | — | Pending |
-| CHAN-04 | — | Pending |
-| CHAN-05 | — | Pending |
-| PUB-01 | — | Pending |
-| PUB-02 | — | Pending |
-| PUB-03 | — | Pending |
-| PROF-01 | — | Pending |
-| PROF-02 | — | Pending |
-| ONBD-01 | — | Pending |
-| ONBD-02 | — | Pending |
+| AUTH-01 | Phase 2 | Pending |
+| AUTH-02 | Phase 2 | Pending |
+| AUTH-03 | Phase 2 | Pending |
+| AUTH-04 | Phase 2 | Pending |
+| RELAY-01 | Phase 1 | Pending |
+| RELAY-02 | Phase 1 | Pending |
+| RELAY-03 | Phase 1 | Pending |
+| RELAY-04 | Phase 1 | Pending |
+| NOTE-01 | Phase 1 | Pending |
+| NOTE-02 | Phase 1 | Pending |
+| NOTE-03 | Phase 1 | Pending |
+| TOPIC-01 | Phase 1 | Pending |
+| TOPIC-02 | Phase 1 | Pending |
+| TOPIC-03 | Phase 1 | Pending |
+| TOPIC-04 | Phase 1 | Pending |
+| TOPIC-05 | Phase 1 | Pending |
+| CHAN-01 | Phase 1 | Pending |
+| CHAN-02 | Phase 1 | Pending |
+| CHAN-03 | Phase 3 | Pending |
+| CHAN-04 | Phase 3 | Pending |
+| CHAN-05 | Phase 3 | Pending |
+| PUB-01 | Phase 3 | Pending |
+| PUB-02 | Phase 3 | Pending |
+| PUB-03 | Phase 3 | Pending |
+| PROF-01 | Phase 3 | Pending |
+| PROF-02 | Phase 1 | Pending |
+| ONBD-01 | Phase 2 | Pending |
+| ONBD-02 | Phase 2 | Pending |
 
 **Coverage:**
 - v1 requirements: 28 total
-- Mapped to phases: 0 (pending roadmap)
-- Unmapped: 28 ⚠️
+- Mapped to phases: 28
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-06-14*
-*Last updated: 2026-06-14 after initial definition*
+*Last updated: 2026-06-14 after roadmap creation — all 28 requirements mapped*
