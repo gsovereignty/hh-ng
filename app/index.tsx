@@ -100,7 +100,7 @@ export default function ChannelListScreen() {
                 .run();
             }
             // Navigate to the channel feed (CHAN-02)
-            router.push(`/channel/${item.id}`);
+            router.push({ pathname: '/channel/[id]', params: { id: item.id } });
           }}
         />
       )}

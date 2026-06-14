@@ -37,7 +37,7 @@ function AuthorAvatar({ pubkey }: { pubkey: string }) {
   const initials = pubkey.slice(0, 2).toUpperCase();
 
   return (
-    <Avatar className="size-8 border border-white" style={{ marginRight: -6 }}>
+    <Avatar alt="author avatar" className="size-8 border border-white" style={{ marginRight: -6 }}>
       {profile?.picture ? (
         <AvatarImage source={{ uri: profile.picture }} />
       ) : null}
@@ -83,7 +83,7 @@ export function ChannelRow({ channel, onPress }: ChannelRowProps) {
           ))
         ) : (
           // Fallback when no authors yet: single placeholder circle
-          <Avatar className="size-8 bg-muted">
+          <Avatar alt="no authors yet" className="size-8 bg-muted">
             <AvatarFallback>
               <Text className="text-xs text-muted-foreground">?</Text>
             </AvatarFallback>
