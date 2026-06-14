@@ -1,0 +1,22 @@
+node_modules/
+.expo/
+dist/
+ios/
+android/
+*.orig.*
+web-build/
+.DS_Store
+*.pem
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+.env
+.env.local
+.env.production.local
+.env.development.local
+
+# Drizzle generated migrations (committed intentionally, not ignored)
+# drizzle/
+
+# TypeScript
+*.tsbuildinfo
