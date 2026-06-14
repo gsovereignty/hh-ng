@@ -13,7 +13,7 @@
 //   T-02-04: initClassifier() singleton guard prevents double-allocation.
 
 import { useEffect, useCallback, useRef } from 'react';
-import * as FileSystem from 'expo-file-system';
+import * as FileSystem from 'expo-file-system/legacy';
 import { MODEL_PATH, MODEL_FILENAME, initClassifier } from '../llm/classifier';
 import { useClassifierStore } from '../stores/classifier';
 
@@ -59,7 +59,8 @@ export function useModelDownload() {
 
     try {
       // Step 1: Check if model file already exists with valid size
-      const fileInfo = await FileSystem.getInfoAsync(MODEL_PATH, { size: true });
+      // InfoOptions does not accept { size: true }; size is always present when exists: true
+      const fileInfo = await FileSystem.getInfoAsync(MODEL_PATH);
 
       if (fileInfo.exists && fileInfo.size && fileInfo.size > 0) {
         // Model already present — skip download, go straight to init
@@ -98,8 +99,9 @@ export function useModelDownload() {
       }
 
       // Step 3: Integrity check — verify downloaded file size (T-02-03)
-      const downloadedInfo = await FileSystem.getInfoAsync(result.uri, { size: true });
-      const downloadedSize = downloadedInfo.size ?? 0;
+      // InfoOptions does not accept { size: true }; size is always present when exists: true
+      const downloadedInfo = await FileSystem.getInfoAsync(result.uri);
+      const downloadedSize = downloadedInfo.exists ? (downloadedInfo.size ?? 0) : 0;
 
       if (downloadedSize < MIN_EXPECTED_BYTES) {
         throw new Error(

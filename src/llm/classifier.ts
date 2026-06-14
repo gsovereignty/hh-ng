@@ -11,7 +11,7 @@
 // Always call from the background queue worker (src/llm/queue.ts).
 
 import { initLlama, LlamaContext } from 'llama.rn';
-import * as FileSystem from 'expo-file-system';
+import * as FileSystem from 'expo-file-system/legacy';
 import { buildClassificationPrompt } from './prompt';
 
 // GGUF model filename — Qwen2.5-0.5B-Instruct Q4_K_M (~491 MB on disk)
