@@ -36,7 +36,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 5 plansPlans:
 **Wave 1**
 
-- [ ] 01-01-PLAN.md — Project scaffold, native config, Drizzle schema + migrations, stores, skeleton layout (Walking Skeleton foundation)
+- [x] 01-01-PLAN.md — Project scaffold, native config, Drizzle schema + migrations, stores, skeleton layout (Walking Skeleton foundation)
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
@@ -93,6 +93,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Core Pipeline | 0/5 | Not started | - |
+| 1. Core Pipeline | 1/5 | In Progress|  |
 | 2. Identity & Onboarding | 0/TBD | Not started | - |
 | 3. Publishing & Social | 0/TBD | Not started | - |
