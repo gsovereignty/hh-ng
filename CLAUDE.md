@@ -179,3 +179,29 @@ Do not make direct repo edits outside a GSD workflow unless the user explicitly 
 > Profile not yet configured. Run `/gsd-profile-user` to generate your developer profile.
 > This section is managed by `generate-claude-profile` -- do not edit manually.
 <!-- GSD:profile-end -->
+
+## Running the App
+
+Custom native modules (`llama.rn`) mean **Expo Go won't work** — use a Dev Client
+(`expo run:*`). Installs require `--legacy-peer-deps`. Needs JDK 17+ and
+`ANDROID_HOME`/`JAVA_HOME` set. The on-device LLM only runs on a **physical device**
+(no Metal in the iOS Simulator; the Android emulator is CPU-only). Full setup,
+prerequisites, and first-time physical-iPhone signing steps are in
+[`README.md`](./README.md).
+
+```bash
+npm install --legacy-peer-deps
+
+# Android (emulator, or the single attached physical device):
+npx expo run:android
+
+# iOS simulator:
+npx expo run:ios
+
+# Physical iPhone — pass the hardware UDID. Gareth's iPhone (iPhone 16 Pro):
+npx expo run:ios --device 00008140-000C49993A46801C
+# Find your own UDID: xcrun xctrace list devices
+```
+
+If `codesign` prompts pile up during an iPhone build, grant it standing key access
+once: `security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "<login-pw>" ~/Library/Keychains/login.keychain-db`.
