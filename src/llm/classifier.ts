@@ -45,7 +45,10 @@ let llamaContext: LlamaContext | null = null;
 export async function initClassifier(): Promise<LlamaContext> {
   if (llamaContext) return llamaContext;
   llamaContext = await initLlama({
-    model: `file://${MODEL_PATH}`,
+    // MODEL_PATH already carries a single `file://` prefix (from FileSystem.documentDirectory).
+    // Pass it as-is: llama.rn strips exactly one `file://` to derive the POSIX path it opens.
+    // Do NOT re-prefix — `file://${MODEL_PATH}` yields a double prefix that fails to load.
+    model: MODEL_PATH,
     use_mlock: true,  // Prevent memory swapping (important for 400MB+ models)
     n_ctx: 1024,      // Context window: ~500 tokens input headroom (RESEARCH.md Pattern 4)
     n_gpu_layers: 99, // All layers to Metal (iOS) / OpenCL (Android Adreno); auto-falls back to CPU
