@@ -1,5 +1,7 @@
 # Nostr Topic Client
 
+> 👉 **Resuming work / picking up where we left off?** Start with [`RESUME-HERE.md`](./RESUME-HERE.md) — it has the current state and your next action.
+
 A React Native (Expo SDK 56) app that pulls Nostr kind-1 notes and uses an
 on-device LLM (`llama.rn`) to organize them into Telegram-style topic channels.
 See [`CLAUDE.md`](./CLAUDE.md) for the full architecture and stack rationale.
