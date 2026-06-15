@@ -22,7 +22,6 @@ import { topics } from '../src/db/schema';
 import { useClassifierStore } from '../src/stores/classifier';
 import { ChannelRow } from '../src/components/ChannelRow';
 import { DownloadProgress } from '../src/components/DownloadProgress';
-import { DebugClassifierTrigger } from '../src/components/DebugClassifierTrigger';
 import { Text } from '@/components/ui/text';
 
 // ── Skeleton row ──────────────────────────────────────────────────────────────
@@ -46,8 +45,6 @@ function SkeletonRow() {
 function DiscoveringTopicsSkeleton() {
   return (
     <View style={styles.skeletonContainer}>
-      {/* TEMPORARY dev trigger (remove in 01-04) — lets you start the download/init before ready */}
-      <DebugClassifierTrigger />
       <Text variant="h4" style={styles.discoveringText}>Discovering topics…</Text>
       <Text variant="muted" style={styles.discoveringSubtext}>
         The on-device LLM is warming up and will start classifying notes.
@@ -108,7 +105,6 @@ export default function ChannelListScreen() {
         />
       )}
       contentContainerStyle={channels?.length === 0 ? styles.emptyList : undefined}
-      ListHeaderComponent={<DebugClassifierTrigger />}
       ListEmptyComponent={
         <View style={styles.emptyContainer}>
           <Text variant="muted" style={styles.emptyText}>

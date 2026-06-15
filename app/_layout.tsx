@@ -1,41 +1,44 @@
 // app/_layout.tsx
-// Root Expo Router layout.
-// Responsibilities in this file (Phase 1, plan 01-01):
+// Root Expo Router layout — plan 01-04 integration wave.
+// Responsibilities:
 //   1. Run Drizzle migrations at launch (blocks render until DB is ready)
-//   2. Render the Expo Router Stack
+//   2. Bootstrap NDK singleton (NDKHeadless, RELAY-01)
+//   3. Mount persistent kind 1 ingestion component (NostrIngestion, RELAY-02/03/04)
+//   4. Kick off model download/init (LLM_INIT_HOOK, TOPIC-01/04)
+//   5. Release llama.rn context on unmount (Pitfall 4)
+//   6. Render the Expo Router Stack
 //
-// NOT in this file yet (added by later plans):
-//   {/* NDK_HEADLESS_MOUNT */}  ← plan 01-02 adds NDKHeadless here for relay ingestion
-//   {/* LLM_INIT_HOOK */}       ← plan 01-03 adds llama.rn context init hook here
-//
-// Source: RESEARCH.md Pattern 7 (Migration Setup), PATTERNS.md _layout.tsx pattern
+// Source: RESEARCH.md Pattern 1 (NDK Bootstrap), Pattern 7 (Migration Setup),
+//         Pitfall 4 (context release), Pitfall 6 (stable filter refs in ingestion),
+//         Pitfall 7 (cache adapter init before render — adapter SKIPPED, see below)
 import '../global.css'; // REQUIRED: activates NativeWind — without this every className no-ops
-import React from 'react';
+import React, { useEffect } from 'react';
 import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
 import { Stack } from 'expo-router';
 import { useMigrations } from 'drizzle-orm/expo-sqlite/migrator';
 import { NDKHeadless } from '@nostr-dev-kit/ndk-hooks';
 import migrations from '../drizzle/migrations';
 import { db } from '../src/db/client';
+import { PRESET_RELAYS } from '../src/nostr/ndk';
+import { NostrIngestion } from '../src/nostr/ingestion';
+import { useModelDownload } from '../src/hooks/useModelDownload';
+import { releaseClassifier } from '../src/llm/classifier';
 
-// ── NDK setup: preset relays ──────────────────────────────────────────────────
-// RELAY-01: preset hardcoded relays, no user relay configuration in v1
-// (see .planning/REQUIREMENTS.md). These resolve kind:0 profiles requested via
-// useProfile() in ChannelRow. Live kind:1 ingestion remains plan 01-04; this
-// minimal init exists to satisfy the NDK singleton so the channel list renders
-// instead of throwing "NDK instance is not initialized".
+// ── NDK setup ────────────────────────────────────────────────────────────────
+// RELAY-01: preset hardcoded relays sourced from src/nostr/ndk.ts.
+// The NDK instance is managed by NDKHeadless / useNDKInit — no manual instantiation.
 //
-// NOTE: ndk-mobile's NDKCacheAdapterSqlite is intentionally NOT wired here. It is
-// built against a different (nested) @nostr-dev-kit/ndk version than ndk-hooks uses,
-// so the adapter's types/runtime are incompatible with this NDK instance. Adding the
-// on-device profile cache requires deduping the ndk versions first (deferred — the
-// cache is only an optimization; profiles fetch from relays without it).
-const PRESET_RELAY_URLS = [
-  'wss://relay.damus.io',
-  'wss://nos.lol',
-  'wss://relay.primal.net',
-  'wss://relay.nostr.band',
-];
+// NDKCacheAdapterSqlite INTENTIONALLY OMITTED (plan 01-04 decision):
+//   ndk-mobile's NDKCacheAdapterSqlite is built against a different (nested)
+//   @nostr-dev-kit/ndk version than ndk-hooks uses, so wiring the adapter breaks
+//   the NDK instance at runtime (type/runtime incompatibility). Deduplication is
+//   handled by NDK's in-memory dedup + the useRef Set guard in NostrIngestion
+//   (RELAY-03 belt-and-suspenders). The cache is an optimisation; profiles fetch
+//   from relays without it. Unblocking requires deduping the ndk package versions
+//   (deferred — separate task).
+//
+// This replaces the former inline PRESET_RELAY_URLS constant; the canonical list
+// is now in src/nostr/ndk.ts.
 
 /**
  * DatabaseProvider
@@ -66,16 +69,53 @@ function DatabaseProvider({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
+/**
+ * LLMInitHook — mounts the model download/init lifecycle at the LLM_INIT_HOOK marker.
+ *
+ * Rendered inside DatabaseProvider so it only starts after migrations succeed.
+ * Calls useModelDownload().start() on mount — triggers the full lifecycle:
+ *   idle → downloading → initialising → ready (or error).
+ *
+ * Also registers a root-level cleanup that releases the llama.rn context when the
+ * layout unmounts (hot-reload, backgrounding, etc.) — Pitfall 4: prevents native
+ * memory leaks when the app re-initialises the LLM context.
+ */
+function LLMInitHook() {
+  const { start } = useModelDownload();
+
+  useEffect(() => {
+    // Start the model download/init immediately on first mount (Phase 1 behaviour).
+    // Phase 2 will gate this behind an onboarding Wi-Fi confirmation.
+    start();
+
+    // Cleanup: release the llama.rn native context on unmount (Pitfall 4).
+    return () => {
+      releaseClassifier().catch((e) => {
+        console.warn('[LLMInitHook] releaseClassifier error on unmount:', e);
+      });
+    };
+  }, [start]);
+
+  return null;
+}
+
 export default function RootLayout() {
   return (
     <DatabaseProvider>
-      {/* NDK singleton init (renders null). Must mount before any screen using
-          ndk-hooks (e.g. ChannelRow → useProfile). session={false}: no auth yet. */}
+      {/* NDK_HEADLESS_MOUNT: bootstrap NDK singleton with preset relays (RELAY-01).
+          session={false}: no auth in Phase 1 (read-only).
+          Cache adapter intentionally omitted — see comment above. */}
       <NDKHeadless
-        ndk={{ explicitRelayUrls: PRESET_RELAY_URLS }}
+        ndk={{ explicitRelayUrls: PRESET_RELAYS }}
         session={false}
       />
-      {/* LLM_INIT_HOOK — plan 01-03 inserts model download + llama.rn context init here */}
+      {/* NostrIngestion: persistent kind 1 subscription. Renders null; routes
+          new events into the bounded classification queue (RELAY-02/03/04).
+          Mounted here (not in a screen) so ingestion continues across navigation. */}
+      <NostrIngestion />
+      {/* LLM_INIT_HOOK: starts model download/init after migrations + releases
+          llama.rn context on unmount (Pitfall 4). */}
+      <LLMInitHook />
       <Stack />
     </DatabaseProvider>
   );

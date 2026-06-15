@@ -26,8 +26,12 @@ import { enqueueForClassification } from '../llm/queue';
 // kind 1 = plain text notes (RELAY-02)
 // limit: 100 — initial backfill cap; NDK continues streaming after EOSE
 // closeOnEose: false — keep the subscription live indefinitely (RELAY-02 continuous)
-const FILTERS = [{ kinds: [1], limit: 100 }] as const;
-const OPTS = { closeOnEose: false } as const;
+//
+// NOTE: Cannot use `as const` here — useSubscribe expects a mutable NDKFilter[].
+// Module-level definition gives us the same referential stability (Pitfall 6) without
+// the readonly constraint that would cause a TypeScript assignability error.
+const FILTERS = [{ kinds: [1], limit: 100 }];
+const OPTS = { closeOnEose: false };
 
 // Max seen-id set size before eviction (memory guard)
 // At ~64 bytes per event id, 5 000 entries ≈ 320 KB — negligible.
