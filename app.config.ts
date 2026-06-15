@@ -10,6 +10,15 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   ios: {
     supportsTablet: true,
     bundleIdentifier: 'com.nostr.topicclient',
+    // NOTE: The llama.rn-recommended Metal memory entitlements
+    // (com.apple.developer.kernel.increased-memory-limit + extended-virtual-addressing)
+    // are intentionally NOT set here. They are restricted capabilities that require a
+    // paid Apple Developer account with the capability registered on the App ID;
+    // a personal/free team's provisioning profile rejects them at build time
+    // ("Provisioning Profile does not support the Increased Memory Limit capability").
+    // The 8GB iPhone 16 Pro's default per-app memory budget accommodates the ~491MB
+    // Q4_K_M model. Re-enable these (and register the App ID capabilities) if we move
+    // to a larger model or hit memory pressure on lower-RAM devices.
   },
   android: {
     package: 'com.nostr.topicclient',
